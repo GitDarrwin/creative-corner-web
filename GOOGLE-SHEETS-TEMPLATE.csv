@@ -1,0 +1,7 @@
+id,type,section,title,author,summary,imageUrl,link,tags,status,date,publishedAt
+post-1,post,writing,Midnight Studio Notes,A. Student,"Reflection on process and student creativity.",https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=80,https://example.com/writing-1,"Writing, Featured",,2026-03-10,2026-03-10
+post-2,post,art,Streetlight Layers,R. Tane,"Digital collage inspired by city motion.",https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1000&q=80,https://example.com/art-1,"Art, Digital",,2026-03-09,2026-03-09
+post-3,post,music,Corner Session 01,L. Park,"Collaborative set from the club jam night.",https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1000&q=80,https://example.com/music-1,"Music, Live",,2026-03-11,2026-03-11
+event-1,event,,Flash Fiction Challenge,Creative Committee,"Open challenge for short-form writing.",,https://example.com/event-1,"Competition, Writing",comp-open,2026-04-18,2026-03-12
+event-2,event,,Open Mic Night,Events Team,"Live student performance event.",,https://example.com/event-2,"Event, Music",event-upcoming,2026-04-26,2026-03-13
+winner-1,winner,,Best Poem 2025: Harbor Lines,J. Kim,"Annual writing winner spotlight.",,https://example.com/winner-1,"winner, Writing",winner,2025-11-22,2025-11-22

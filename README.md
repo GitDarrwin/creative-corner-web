@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AUT The Creatives' Corner - Full Website
 
-## Getting Started
+Production-ready Next.js site for a student creative club.
 
-First, run the development server:
+- Dynamic sections: Writing, Art, Music
+- Competitions and Events panel
+- Winners panel
+- Google Sheets powered content (with fallback data if no API config)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 1) Run locally
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Install dependencies:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+	npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Start development server:
 
-## Learn More
+	npm run dev
 
-To learn more about Next.js, take a look at the following resources:
+3. Open:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+	http://localhost:3000
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 2) Connect Google Sheets API
 
-## Deploy on Vercel
+Without API config, the site still works using sample fallback content.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Create the sheet
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a Google Sheet.
+2. Add a tab named `Content`.
+3. Paste rows from `GOOGLE-SHEETS-TEMPLATE.csv`.
+
+### Create Google Cloud credentials
+
+1. Open Google Cloud Console.
+2. Create a project (or use an existing one).
+3. Enable `Google Sheets API`.
+4. Create a Service Account.
+5. Generate a JSON key for that Service Account.
+6. Copy the service account email.
+
+### Share the sheet
+
+1. Open your Google Sheet.
+2. Click Share.
+3. Share with service account email as Viewer.
+
+### Add environment variables
+
+1. Copy `.env.example` to `.env.local`.
+2. Fill values:
+	- `GOOGLE_SHEETS_ID`
+	- `GOOGLE_SHEETS_RANGE`
+	- `GOOGLE_SERVICE_ACCOUNT_EMAIL`
+	- `GOOGLE_PRIVATE_KEY`
+
+3. Restart dev server.
+
+## 3) Content model used by the site
+
+Columns expected in the `Content` sheet:
+
+- id
+- type (`post`, `event`, `winner`)
+- section (`writing`, `art`, `music`)
+- title
+- author
+- summary
+- imageUrl
+- link
+- tags (comma-separated)
+- status (`comp-open`, `event-upcoming`, `winner`)
+- date
+- publishedAt
+
+## 4) API endpoint
+
+The app exposes a JSON endpoint:
+
+- `/api/content`
+
+This returns grouped content used by the homepage.
+
+## 5) Deploy to Vercel
+
+1. Push this folder to GitHub.
+2. Import repository into Vercel.
+3. Add environment variables from `.env.local` in Vercel Project Settings.
+4. Deploy.
+5. For changes in content only, edit Google Sheet rows; no redeploy needed.
+
+## 6) Key files
+
+- `src/app/page.tsx` - UI and sections
+- `src/app/globals.css` - design system and layout styling
+- `src/lib/content.ts` - Google Sheets loader and fallback switch
+- `src/lib/fallback-data.ts` - sample content when API is not configured
+- `src/app/api/content/route.ts` - public content API route
+
